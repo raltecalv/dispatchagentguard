@@ -1,0 +1,45 @@
+{
+  "name": "dispatchagentguard",
+  "version": "1.1.0",
+  "description": "DispatchAgentGuard — open-source Agent Guardrail & Audit Proxy SDK for autonomous AI agents (MCP, OpenAI, Anthropic tool-calling, policy evaluation, Ed25519 action attestation, and human-in-the-loop approvals).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs && tsc --emitDeclarationOnly --declaration --outDir dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-identity",
+    "guardrails",
+    "audit-log",
+    "mcp",
+    "openai-tools",
+    "anthropic-tools",
+    "policy-engine",
+    "rmiasin"
+  ],
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
